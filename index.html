@@ -21,7 +21,13 @@
   --line: #ead0d1;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -32,11 +38,17 @@ body {
     radial-gradient(ellipse at top, #fff 0%, #fff8f5 55%, #f7e8e9 100%);
 }
 
-button, input { font: inherit; }
+button, input {
+  font: inherit;
+}
 
-button { cursor: pointer; }
+button {
+  cursor: pointer;
+}
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 /* DECORACIÓN GENERAL */
 
@@ -63,8 +75,12 @@ button { cursor: pointer; }
 .flower.four { bottom: 14%; right: 7%; animation-delay: 3s; }
 
 @keyframes float {
-  0%,100% { transform: translateY(0) rotate(-8deg); }
-  50% { transform: translateY(-13px) rotate(8deg); }
+  0%,100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-13px) rotate(8deg);
+  }
 }
 
 /* MARCO DE LAS PANTALLAS */
@@ -91,14 +107,23 @@ button { cursor: pointer; }
   box-shadow: 0 12px 40px #9c64751a;
 }
 
-.frame:before, .frame:after {
+.frame:before,
+.frame:after {
   content: "❦";
   position: absolute;
   color: var(--gold);
   font-size: 22px;
 }
-.frame:before { top: 8px; left: 12px; }
-.frame:after { bottom: 8px; right: 12px; }
+
+.frame:before {
+  top: 8px;
+  left: 12px;
+}
+
+.frame:after {
+  bottom: 8px;
+  right: 12px;
+}
 
 .small-label {
   font-size: 12px;
@@ -125,11 +150,27 @@ h1, h2, h3 {
   margin: 5px 0 22px;
 }
 
+/* STICKERS DE GATITOS */
+
 .kitty {
-  font-size: 75px;
-  margin: 10px 0;
-  animation: float 3s ease-in-out infinite;
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  display: block;
+  margin: 15px auto;
+  animation: float 4s ease-in-out infinite;
 }
+
+.cat-sticker {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  display: block;
+  margin: 15px auto;
+  animation: float 4s ease-in-out infinite;
+}
+
+/* BOTONES */
 
 .button-row {
   display: flex;
@@ -150,10 +191,17 @@ h1, h2, h3 {
   transition: transform .2s;
 }
 
-.round-button:hover { transform: scale(1.1); }
+.round-button:hover {
+  transform: scale(1.1);
+}
 
-.no-button { background: #bd7585; }
-.yes-button { background: #d6a1af; }
+.no-button {
+  background: #bd7585;
+}
+
+.yes-button {
+  background: #d6a1af;
+}
 
 .back-button {
   margin-top: 18px;
@@ -184,18 +232,32 @@ h1, h2, h3 {
   box-shadow: 0 15px 50px #9c64751b;
 }
 
+/* PORTADA FLORAL */
+
 .hero {
   text-align: center;
   padding: 35px 10px 28px;
-  background:
-    linear-gradient(#fffaf7dd,#fffaf7dd),
-    radial-gradient(circle at center, #efd4d9, #fff8f5);
+  background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 
 .hero-art {
-  font-size: 70px;
-  margin: 12px 0;
+  width: 100%;
+  height: 230px;
+  margin: 10px auto 20px;
+  background-image:
+    linear-gradient(
+      to bottom,
+      #fffaf7 0%,
+      transparent 25%,
+      transparent 70%,
+      #fffaf7 100%
+    ),
+    url("first_month_assets/hero-faded-roses.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .9;
 }
 
 .hero h1 {
@@ -301,7 +363,7 @@ nav a:hover {
 }
 
 .letter.open {
-  max-height: 1000px;
+  max-height: 1500px;
   opacity: 1;
 }
 
@@ -442,29 +504,50 @@ footer {
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.cat-sticker {
-  width: 145px;
-  height: 145px;
-  object-fit: contain;
-  display: block;
-  margin: 15px auto;
-  animation: float 4s ease-in-out infinite;
+
+.appear {
+  animation: appear 1s ease both;
 }
-.appear { animation: appear 1s ease both; }
+
+/* MÓVILES */
 
 @media(max-width:420px) {
-  .frame { padding: 27px 15px; }
-  .gift-container { padding: 15px 12px; }
-  nav a { font-size: 14px; padding: 6px; }
-  .secret-grid { gap: 7px; }
+  .frame {
+    padding: 27px 15px;
+  }
+
+  .gift-container {
+    padding: 15px 12px;
+  }
+
+  nav a {
+    font-size: 14px;
+    padding: 6px;
+  }
+
+  .secret-grid {
+    gap: 7px;
+  }
+
+  .hero-art {
+    height: 190px;
+  }
 }
 </style>
 </head>
 
 <body>
+
+<!-- DECORACIÓN -->
 
 <div class="flower one">❀</div>
 <div class="flower two">❦</div>
@@ -474,34 +557,90 @@ footer {
 <!-- PANTALLA 1: BIENVENIDA -->
 
 <section class="screen" id="welcome">
+
   <div class="frame appear">
-    <div class="small-label">A little surprise for you</div>
-    <img class="cat-sticker"
-src="sticker-cat-heart.png"
-alt="Gatito con corazón">
-    <h1 class="main-title">¡Hola, mi amor!</h1>
-    <p class="subtitle">¿Quieres ver tu regalo?</p>
-    <div class="ornament">❦ ♡ ❦</div>
-    <div class="button-row">
-      <button class="round-button no-button" onclick="showPlease()" aria-label="No">✕</button>
-      <button class="round-button yes-button" onclick="openGift()" aria-label="Sí">✓</button>
+
+    <div class="small-label">
+      A little surprise for you
     </div>
-    <div class="small-label">Made with love · 09.01.2027</div>
+
+    <img
+      class="cat-sticker"
+      src="first_month_assets/sticker-cat-heart.png"
+      alt="Gatito con corazón"
+    >
+
+    <h1 class="main-title">
+      ¡Hola, mi amor!
+    </h1>
+
+    <p class="subtitle">
+      ¿Quieres ver tu regalo?
+    </p>
+
+    <div class="ornament">❦ ♡ ❦</div>
+
+    <div class="button-row">
+
+      <button
+        class="round-button no-button"
+        onclick="showPlease()"
+        aria-label="No"
+      >
+        ✕
+      </button>
+
+      <button
+        class="round-button yes-button"
+        onclick="openGift()"
+        aria-label="Sí"
+      >
+        ✓
+      </button>
+
+    </div>
+
+    <div class="small-label">
+      Made with love · 09.01.2027
+    </div>
+
   </div>
 </section>
 
 <!-- PANTALLA 2: SÚPLICA -->
 
 <section class="screen hidden" id="please">
+
   <div class="frame appear">
-    <div class="small-label">A little request</div>
-    <img class="cat-sticker"
-src="sticker-cat-big-eyes.png"
-alt="Gatito adorable">
-    <h1 class="main-title">¡amor, por favor!</h1>
-    <p class="subtitle">Preparé este regalo para ti...TT</p>
+
+    <div class="small-label">
+      A little request
+    </div>
+
+    <img
+      class="cat-sticker"
+      src="first_month_assets/sticker-cat-big-eyes.png"
+      alt="Gatito adorable"
+    >
+
+    <h1 class="main-title">
+      ¡amor, por favor!
+    </h1>
+
+    <p class="subtitle">
+      Preparé este regalo para ti... TT
+    </p>
+
     <div class="ornament">❦ ♡ ❦</div>
-    <button class="back-button" onclick="goBack()" aria-label="Volver">←</button>
+
+    <button
+      class="back-button"
+      onclick="goBack()"
+      aria-label="Volver"
+    >
+      ←
+    </button>
+
   </div>
 </section>
 
@@ -511,31 +650,31 @@ alt="Gatito adorable">
 
   <div class="gift-container appear">
 
+    <!-- PORTADA -->
+
     <header class="hero">
-      <div class="small-label">A story written in roses</div>
-      <div class="hero-art">.hero-art {
-  width: 100%;
-  height: 230px;
-  margin: 10px auto 20px;
-  background-image:
-    linear-gradient(
-      to bottom,
-      #fffaf7 0%,
-      transparent 25%,
-      transparent 70%,
-      #fffaf7 100%
-    ),
-    url("hero-faded-roses.jpg");
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  opacity: .9;
-}</div>
+
+      <div class="small-label">
+        A story written in roses
+      </div>
+
+      <div class="hero-art" role="img" aria-label="Fondo floral romántico"></div>
+
       <h1>A Love Beyond Distance</h1>
-      <p>Our little forever begins here.</p>
+
+      <p>
+        Our little forever begins here.
+      </p>
+
       <div class="ornament">❦ ♡ ❦</div>
-      <div class="date-label">09 DECEMBER 2026 — 09 JANUARY 2027</div>
+
+      <div class="date-label">
+        09 DECEMBER 2026 — 09 JANUARY 2027
+      </div>
+
     </header>
+
+    <!-- NAVEGACIÓN -->
 
     <nav>
       <a href="#letter">La carta</a>
@@ -548,18 +687,32 @@ alt="Gatito adorable">
     <!-- I. CARTA -->
 
     <section class="section" id="letter">
+
       <div class="ornament">❦</div>
+
       <h2>I. The Royal Letter</h2>
-      <p class="section-intro">Una carta escrita especialmente para ti.</p>
 
-      <div style="font-size:48px">💌</div>
+      <p class="section-intro">
+        Una carta escrita especialmente para ti.
+      </p>
 
-      <button class="action-button" onclick="toggleLetter()">
+      <img
+        class="cat-sticker"
+        src="first_month_assets/sticker-cat-heart.png"
+        alt="Gatito con corazón"
+      >
+
+      <button
+        class="action-button"
+        onclick="toggleLetter()"
+      >
         Abrir mi carta ♡
       </button>
 
       <div class="letter" id="letterContent">
+
         <div class="letter-paper">
+
           <h3>To my beloved ♡</h3>
 
           <p>Mi amor:</p>
@@ -602,6 +755,7 @@ alt="Gatito adorable">
           </p>
 
           <div class="ornament">❦ ♡ ❦</div>
+
         </div>
       </div>
     </section>
@@ -609,78 +763,130 @@ alt="Gatito adorable">
     <!-- II. CONTADOR -->
 
     <section class="section" id="history">
+
       <div class="ornament">❦</div>
+
       <h2>II. Our Little History</h2>
-      <p class="section-intro">Cada día es una página de nuestra historia.</p>
+
+      <p class="section-intro">
+        Cada día es una página de nuestra historia.
+      </p>
 
       <div class="card">
-        <div style="font-size:40px">🕊️</div>
-        <p>Desde el día en que comenzó nuestra historia...</p>
+
+        <img
+          class="cat-sticker"
+          src="first_month_assets/sticker-cat-big-eyes.png"
+          alt="Gatito"
+        >
+
+        <p>
+          Desde el día en que comenzó nuestra historia...
+        </p>
 
         <div class="counter">
+
           <div class="counter-box">
             <strong id="days">0</strong>
             <span>Días juntos</span>
           </div>
+
           <div class="counter-box">
             <strong id="hours">0</strong>
             <span>Horas de hoy</span>
           </div>
+
         </div>
 
         <p id="monthMessage" style="color:var(--deep)">
           Nuestro primer mes está lleno de amor.
         </p>
+
       </div>
     </section>
 
     <!-- III. SECRETOS -->
 
     <section class="section" id="secrets">
+
       <div class="ornament">❦</div>
+
       <h2>III. Secret Messages</h2>
+
       <p class="section-intro">
         Hay pequeños secretos escondidos para ti...
       </p>
 
       <div class="secret-grid">
+
         <button class="secret" onclick="reveal(0)">
-          <span>🌹</span>Secretito I
+          <span>❦</span>
+          Secretito I
         </button>
+
         <button class="secret" onclick="reveal(1)">
-          <span>🕊️</span>Secretito II
+          <span>♡</span>
+          Secretito II
         </button>
+
         <button class="secret" onclick="reveal(2)">
-          <span>💌</span>Secretito III
+          <span>✉</span>
+          Secretito III
         </button>
+
         <button class="secret" onclick="reveal(3)">
-          <span>🎀</span>Secretito IV
+          <span>❀</span>
+          Secretito IV
         </button>
+
         <button class="secret" onclick="reveal(4)">
-          <span>🌷</span>Secretito V
+          <span>❁</span>
+          Secretito V
         </button>
+
         <button class="secret" onclick="reveal(5)">
-          <span>♡</span>Secretito VI
+          <span>♡</span>
+          Secretito VI
         </button>
+
       </div>
 
       <div class="secret-message" id="secretMessage">
         Pulsa una pequeña carta para descubrir su mensaje ♡
       </div>
+
+      <img
+        class="cat-sticker"
+        src="first_month_assets/sticker-cat-heart.png"
+        alt="Gatito"
+      >
+
     </section>
 
     <!-- IV. MÚSICA -->
 
     <section class="section" id="music">
+
       <div class="ornament">❦</div>
+
       <h2>IV. Our Melody</h2>
+
       <p class="section-intro">
         Una melodía para acompañar nuestra historia.
       </p>
 
       <div class="music-box">
-        <div style="font-size:45px">🎼</div>
-        <h3 style="color:var(--deep)">A song for us</h3>
+
+        <img
+          class="cat-sticker"
+          src="first_month_assets/sticker-cat-big-eyes.png"
+          alt="Gatito"
+        >
+
+        <h3 style="color:var(--deep)">
+          A song for us
+        </h3>
+
         <p>
           Añade aquí un enlace directo a tu archivo de audio
           para escuchar vuestra canción.
@@ -692,7 +898,10 @@ alt="Gatito adorable">
           placeholder="Pega aquí el enlace directo del audio"
         >
 
-        <button class="action-button" onclick="loadMusic()">
+        <button
+          class="action-button"
+          onclick="loadMusic()"
+        >
           Cargar nuestra canción ♡
         </button>
 
@@ -704,14 +913,18 @@ alt="Gatito adorable">
           El enlace debe permitir reproducir un archivo de audio,
           por ejemplo MP3.
         </p>
+
       </div>
     </section>
 
     <!-- V. PROMESAS -->
 
     <section class="section" id="promises">
+
       <div class="ornament">❦</div>
+
       <h2>V. Eternal Promises</h2>
+
       <p class="section-intro">
         Pequeños juramentos para nuestra historia.
       </p>
@@ -752,45 +965,76 @@ alt="Gatito adorable">
       </div>
 
       <div class="card">
-        <div style="font-size:42px">🌹</div>
-        <h3 style="color:var(--deep)">My favorite promise</h3>
+
+        <img
+          class="cat-sticker"
+          src="first_month_assets/sticker-cat-heart.png"
+          alt="Gatito con corazón"
+        >
+
+        <h3 style="color:var(--deep)">
+          My favorite promise
+        </h3>
+
         <p>
           Aunque todavía no sepamos cuándo podremos abrazarnos,
           quiero que sigamos encontrándonos en cada conversación,
           cada canción y cada sueño que compartimos.
         </p>
+
       </div>
     </section>
 
+    <!-- PIE DE PÁGINA -->
+
     <footer>
+
       <div class="ornament">❦ ♡ ❦</div>
+
       Made with all my love.
-      <p>To my favorite person, in every kingdom and every lifetime.</p>
-      <div style="font-size:27px">🌷 🕊️ 🌷</div>
-      <small>09.12.2026 — Forever in our story.</small>
+
+      <p>
+        To my favorite person, in every kingdom and every lifetime.
+      </p>
+
+      <div style="font-size:27px">
+        ❀ ♡ ❀
+      </div>
+
+      <small>
+        09.12.2026 — Forever in our story.
+      </small>
+
     </footer>
 
   </div>
 </main>
 
 <script>
+
 /* NAVEGACIÓN ENTRE PANTALLAS */
 
 function showPlease() {
   document.getElementById('welcome').classList.add('hidden');
   document.getElementById('please').classList.remove('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function goBack() {
   document.getElementById('please').classList.add('hidden');
   document.getElementById('welcome').classList.remove('hidden');
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function openGift() {
   document.getElementById('welcome').classList.add('hidden');
   document.getElementById('please').classList.add('hidden');
+
   document.getElementById('gift').style.display = 'block';
-  window.scrollTo({top:0, behavior:'smooth'});
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+
+  updateCounter();
 }
 
 /* CARTA */
@@ -806,15 +1050,17 @@ function toggleLetter() {
     : 'Abrir mi carta ♡';
 }
 
-/* CONTADOR: INICIO DE LA RELACIÓN */
+/* CONTADOR */
 
 function updateCounter() {
+
   const start = new Date(2026, 11, 9);
   const now = new Date();
 
   const diff = now - start;
 
   const days = Math.max(0, Math.floor(diff / 86400000));
+
   const hours = diff < 0
     ? 0
     : Math.floor((diff % 86400000) / 3600000);
@@ -823,20 +1069,33 @@ function updateCounter() {
   document.getElementById('hours').textContent = hours;
 
   const anniversary = new Date(2027, 0, 9);
+
   const message = document.getElementById('monthMessage');
 
   if (now < start) {
-    message.textContent = 'Nuestra historia está a punto de comenzar ♡';
+
+    message.textContent =
+      'Nuestra historia está a punto de comenzar ♡';
+
   } else if (now < anniversary) {
-    message.textContent = 'Cada día nos acerca a nuestro primer mes ♡';
+
+    message.textContent =
+      'Cada día nos acerca a nuestro primer mes ♡';
+
   } else if (
     now.getFullYear() === 2027 &&
     now.getMonth() === 0 &&
     now.getDate() === 9
   ) {
-    message.textContent = '¡Feliz primer mes, mi amor! ♡';
+
+    message.textContent =
+      '¡Feliz primer mes, mi amor! ♡';
+
   } else {
-    message.textContent = 'Un mes fue solo el comienzo de nuestra historia ♡';
+
+    message.textContent =
+      'Un mes fue solo el comienzo de nuestra historia ♡';
+
   }
 }
 
@@ -846,46 +1105,77 @@ setInterval(updateCounter, 60000);
 /* MENSAJES SECRETOS */
 
 const messages = [
+
   'Eres una de mis partes favoritas de cada día. ♡',
+
   'Me encanta cuando nos quedamos hablando durante horas.',
+
   'Incluso a la distancia consigues hacerme sonreír.',
+
   'Quiero escuchar muchas más canciones contigo.',
+
   'Tengo muchas ganas de vivir todos esos planes que imaginamos.',
-  'Si pudiera enviarte una rosa por cada vez que pienso en ti, tendrías un jardín entero. 🌹'
+
+  'Si pudiera enviarte una rosa por cada vez que pienso en ti, tendrías un jardín entero.'
+
 ];
 
 function reveal(index) {
+
   document.getElementById('secretMessage').textContent =
     messages[index];
+
 }
 
 /* REPRODUCTOR MUSICAL */
 
 function loadMusic() {
+
   const url = document.getElementById('musicUrl').value.trim();
+
   const player = document.getElementById('audioPlayer');
 
   if (!url) {
+
     alert('Primero pega el enlace de tu canción ♡');
+
     return;
+
   }
 
   try {
+
     const parsed = new URL(url);
 
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    if (
+      parsed.protocol !== 'https:' &&
+      parsed.protocol !== 'http:'
+    ) {
+
       throw new Error('Invalid URL');
+
     }
 
     player.src = parsed.href;
+
     player.load();
+
     player.play().catch(() => {
-      alert('La canción se ha cargado. Pulsa reproducir para escucharla.');
+
+      alert(
+        'La canción se ha cargado. Pulsa reproducir para escucharla.'
+      );
+
     });
+
   } catch (error) {
+
     alert('El enlace no parece válido. Comprueba la dirección.');
+
   }
+
 }
+
 </script>
 
 </body>
