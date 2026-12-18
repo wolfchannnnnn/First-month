@@ -104,7 +104,6 @@ button {
   0%, 100% {
     transform: translateY(0) rotate(-8deg);
   }
-
   50% {
     transform: translateY(-13px) rotate(8deg);
   }
@@ -509,24 +508,32 @@ nav a:hover {
 .music-box {
   max-width: 550px;
   margin: auto;
-  padding: 20px;
+  padding: 25px 18px;
   background: #fff3f5;
   border: 1px solid var(--line);
+  box-shadow: 0 5px 18px #9c647510;
 }
 
-.music-box input {
-  width: 100%;
-  padding: 10px;
-  margin: 10px 0;
-  border: 1px solid var(--line);
-  background: white;
-  color: var(--ink);
-  font-size: 15px;
+.music-box h3 {
+  color: var(--deep);
+  font-size: 27px;
+  margin: 8px 0;
 }
 
-audio {
+.song-subtitle {
+  color: #a18488;
+  font-size: 17px;
+  font-style: italic;
+  margin: 8px 0 20px;
+}
+
+.music-player {
   width: 100%;
-  margin-top: 15px;
+  height: 180px;
+  border: 1px solid #e5c8ce;
+  display: block;
+  background: #fffaf7;
+  margin: 20px auto 5px;
 }
 
 /* PROMESAS */
@@ -568,7 +575,6 @@ footer p {
     opacity: 0;
     transform: translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -615,6 +621,10 @@ footer p {
 
   .counter-box {
     min-width: 70px;
+  }
+
+  .music-player {
+    height: 180px;
   }
 }
 </style>
@@ -899,38 +909,27 @@ footer p {
 
     <div class="music-box">
 
-      <h3 style="color:var(--deep)">A song for us</h3>
+      <div class="ornament">♡ ❀ ♡</div>
 
-      <p>
-        Añade aquí un enlace directo a tu archivo de audio
-        para escuchar vuestra canción.
+      <h3>Labios Rotos</h3>
+
+      <p class="song-subtitle">
+        Zoé · Nuestra canción
       </p>
-
-      <input
-        type="url"
-        id="musicUrl"
-        placeholder="Pega aquí el enlace directo del audio">
-
-      <button
-        class="action-button"
-        onclick="loadMusic()">
-        Cargar nuestra canción
-      </button>
 
       <iframe
-  id="audioPlayer"
-  width="100%"
-  height="100"
-  src=""
-  title="Labios Rotos - Zoé"
-  allow="autoplay; encrypted-media"
-  allowfullscreen>
+        class="music-player"
+        src="https://www.youtube.com/embed/gWSROeo03LU?loop=1&playlist=gWSROeo03LU"
+        title="Labios Rotos - Zoé"
+        allow="encrypted-media; picture-in-picture"
+        allowfullscreen>
       </iframe>
 
-      <p style="font-size:14px">
-        El enlace debe permitir reproducir un archivo de audio,
-        por ejemplo MP3.
+      <p>
+        Una canción que siempre me recordará a ti. ♡
       </p>
+
+      <div class="ornament">— With love —</div>
 
     </div>
   </section>
@@ -1169,20 +1168,6 @@ const messages = [
 function reveal(index) {
 
   document.getElementById('secretMessage').textContent = messages[index];
-
-}
-
-/* REPRODUCTOR DE MÚSICA */
-
-function loadMusic() {
-
-  const player = document.getElementById('audioPlayer');
-
-  const musicUrl = 'https://www.youtube.com/embed/gWSROeo03LU?autoplay=1&loop=1&playlist=gWSROeo03LU';
-
-  player.src = musicUrl;
-
-  player.load();
 
 }
 
