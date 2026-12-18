@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -35,9 +36,9 @@ body {
   font-family: 'Cormorant Garamond', serif;
   background:
     radial-gradient(
-      ellipse at top,
+      ellipse at 50% 0%,
       #fff 0%,
-      #fff8f5 55%,
+      #fff8f5 48%,
       #f7e8e9 100%
     );
 }
@@ -242,28 +243,48 @@ h3 {
 .hero {
   text-align: center;
   padding: 35px 10px 28px;
-  background: var(--paper);
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,250,247,.96),
+      rgba(255,247,245,.88)
+    );
   border-bottom: 1px solid var(--line);
 }
 
 .hero-art {
   width: 100%;
-  height: 230px;
-  margin: 10px auto 20px;
+  height: 190px;
+  margin: 18px auto 20px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at center,
+      #f4dce2 0%,
+      #fffaf7 58%,
+      rgba(255,250,247,0) 76%
+    );
+}
 
-  background-image:
-    linear-gradient(
-      to bottom,
-      #fffaf7 0%,
-      rgba(255, 250, 247, .12) 20%,
-      rgba(255, 250, 247, .12) 75%,
-      #fffaf7 100%
-    ),
-    url("rose-illustration.webp");
+.hero-art::before {
+  content: "❦";
+  color: #c78e9d;
+  font-size: 112px;
+  line-height: 1;
+  text-shadow: 0 5px 18px rgba(166,94,115,.12);
+}
 
-  background-position: center;
-  background-size: contain;
-  background-repeat: no-repeat;
+.hero-art::after {
+  content: "✧   ❀   ✧";
+  position: absolute;
+  bottom: 12px;
+  color: #c7a47e;
+  font-size: 18px;
+  letter-spacing: 12px;
+  opacity: .8;
 }
 
 .hero h1 {
@@ -377,25 +398,23 @@ nav a:hover {
 
 .letter-paper {
   position: relative;
-
-  background-color: #fff3e8;
-  background-image:
-    linear-gradient(
-      rgba(255, 250, 247, .12),
-      rgba(255, 250, 247, .12)
-    ),
-    url("letter-paper.png");
-
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-
+  background:
+    linear-gradient(145deg, #fffaf1, #f9e9df);
+  border: 1px solid #dfc5a7;
   min-height: 850px;
-  padding: 105px 65px 140px;
+  padding: 65px 35px 90px;
   margin-top: 22px;
   text-align: left;
-
   box-shadow: 0 8px 25px #9c64751a;
+}
+
+.letter-paper::before {
+  content: "❦";
+  display: block;
+  text-align: center;
+  color: #d5a7a9;
+  font-size: 34px;
+  margin-bottom: 18px;
 }
 
 .letter-paper h3 {
@@ -411,7 +430,7 @@ nav a:hover {
   line-height: 1.65;
 }
 
-/* ROSAS */
+/* DIVISOR DECORATIVO */
 
 .rose-divider {
   display: block;
@@ -581,12 +600,12 @@ footer p {
   }
 
   .hero-art {
-    height: 190px;
+    height: 165px;
   }
 
   .letter-paper {
     min-height: 900px;
-    padding: 85px 35px 125px;
+    padding: 55px 24px 85px;
   }
 
   .letter-paper p {
@@ -679,7 +698,7 @@ footer p {
 
     <div class="small-label">A story written in roses</div>
 
-    </div>
+    <div class="hero-art" aria-hidden="true"></div>
 
     <h1>A Love Beyond Distance</h1>
 
@@ -783,7 +802,6 @@ footer p {
     <p class="section-intro">
       Cada día es una página de nuestra historia.
     </p>
-
 
     <div class="card">
 
@@ -1000,7 +1018,6 @@ footer p {
 const relationshipStart = new Date(2026, 11, 9, 22, 40, 0);
 const firstMonth = new Date(2027, 0, 9, 22, 40, 0);
 
-
 /* BOTÓN NO */
 
 function showPlease() {
@@ -1016,7 +1033,6 @@ function showPlease() {
 
 }
 
-
 /* VOLVER */
 
 function goBack() {
@@ -1031,7 +1047,6 @@ function goBack() {
   });
 
 }
-
 
 /* ABRIR REGALO */
 
@@ -1052,7 +1067,6 @@ function openGift() {
 
 }
 
-
 /* ABRIR Y CERRAR CARTA */
 
 function toggleLetter() {
@@ -1068,7 +1082,6 @@ function toggleLetter() {
     : 'Abrir mi carta';
 
 }
-
 
 /* CONTADOR DE TIEMPO */
 
@@ -1086,7 +1099,6 @@ function updateCounter() {
 
   const message = document.getElementById('monthMessage');
 
-
   if (difference < 0) {
 
     daysEl.textContent = '0';
@@ -1101,7 +1113,6 @@ function updateCounter() {
 
   }
 
-
   const totalMinutes = Math.floor(difference / 60000);
 
   daysEl.textContent = Math.floor(totalMinutes / 1440);
@@ -1109,7 +1120,6 @@ function updateCounter() {
   hoursEl.textContent = Math.floor((totalMinutes % 1440) / 60);
 
   minutesEl.textContent = totalMinutes % 60;
-
 
   if (
     now >= firstMonth &&
@@ -1132,7 +1142,6 @@ function updateCounter() {
 
 }
 
-
 /* MENSAJES SECRETOS */
 
 const messages = [
@@ -1151,13 +1160,11 @@ const messages = [
 
 ];
 
-
 function reveal(index) {
 
   document.getElementById('secretMessage').textContent = messages[index];
 
 }
-
 
 /* REPRODUCTOR DE MÚSICA */
 
@@ -1167,7 +1174,6 @@ function loadMusic() {
 
   const player = document.getElementById('audioPlayer');
 
-
   if (!url) {
 
     alert('Primero pega el enlace de tu canción.');
@@ -1175,7 +1181,6 @@ function loadMusic() {
     return;
 
   }
-
 
   try {
 
@@ -1185,7 +1190,9 @@ function loadMusic() {
       parsed.protocol !== 'https:' &&
       parsed.protocol !== 'http:'
     ) {
+
       throw new Error('Invalid URL');
+
     }
 
     player.src = parsed.href;
@@ -1205,7 +1212,6 @@ function loadMusic() {
   }
 
 }
-
 
 /* INICIAR CONTADOR */
 
