@@ -34,8 +34,12 @@ body {
   min-height: 100vh;
   color: var(--ink);
   font-family: 'Cormorant Garamond', serif;
-  background:
-    radial-gradient(ellipse at top, #fff 0%, #fff8f5 55%, #f7e8e9 100%);
+  background: radial-gradient(
+    ellipse at top,
+    #fff 0%,
+    #fff8f5 55%,
+    #f7e8e9 100%
+  );
 }
 
 button, input {
@@ -77,7 +81,7 @@ button {
 .flower.four { bottom: 14%; right: 7%; animation-delay: 3s; }
 
 @keyframes float {
-  0%,100% {
+  0%, 100% {
     transform: translateY(0) rotate(-8deg);
   }
   50% {
@@ -150,27 +154,6 @@ h1, h2, h3 {
   font-style: italic;
   color: #9d7880;
   margin: 5px 0 22px;
-}
-
-/* STICKERS DE GATITOS */
-
-.kitty,
-.cat-sticker {
-  width: 145px;
-  height: 145px;
-  object-fit: contain;
-  display: block;
-  margin: 15px auto;
-  animation: float 4s ease-in-out infinite;
-}
-
-.small-sticker {
-  width: 115px;
-  height: 115px;
-  object-fit: contain;
-  display: block;
-  margin: 15px auto;
-  animation: float 4s ease-in-out infinite;
 }
 
 /* BOTONES */
@@ -255,7 +238,7 @@ h1, h2, h3 {
       transparent 70%,
       #fffaf7 100%
     ),
-    url("hero-faded-roses.jpg");
+    url("first_month_assets/hero-faded-roses.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -547,6 +530,10 @@ footer p {
   .hero-art {
     height: 190px;
   }
+
+  .counter-box {
+    min-width: 70px;
+  }
 }
 </style>
 </head>
@@ -568,7 +555,6 @@ footer p {
     <div class="small-label">
       A little surprise for you
     </div>
-    
 
     <h1 class="main-title">
       ¡Hola, mi amor!
@@ -613,8 +599,6 @@ footer p {
     <div class="small-label">
       A little request
     </div>
-
-    <idk>
 
     <h1 class="main-title">
       ¡Amor, por favor!
@@ -669,7 +653,6 @@ footer p {
         09 DECEMBER 2026 — 09 JANUARY 2027
       </div>
 
-
     </header>
 
     <!-- NAVEGACIÓN -->
@@ -693,7 +676,6 @@ footer p {
       <p class="section-intro">
         Una carta escrita especialmente para ti.
       </p>
-
 
       <button
         class="action-button"
@@ -767,7 +749,6 @@ footer p {
 
       <div class="card">
 
-
         <p>
           Desde el día en que comenzó nuestra historia...
         </p>
@@ -781,7 +762,12 @@ footer p {
 
           <div class="counter-box">
             <strong id="hours">0</strong>
-            <span>Horas de hoy</span>
+            <span>Horas</span>
+          </div>
+
+          <div class="counter-box">
+            <strong id="minutes">0</strong>
+            <span>Minutos</span>
           </div>
 
         </div>
@@ -843,7 +829,6 @@ footer p {
         Pulsa una pequeña carta para descubrir su mensaje.
       </div>
 
-
     </section>
 
     <!-- IV. MÚSICA -->
@@ -859,7 +844,6 @@ footer p {
       </p>
 
       <div class="music-box">
-
 
         <h3 style="color:var(--deep)">
           A song for us
@@ -942,8 +926,7 @@ footer p {
         </label>
       </div>
 
-      <div class="card"
-        
+      <div class="card">
 
         <h3 style="color:var(--deep)">
           My favorite promise
@@ -981,17 +964,24 @@ footer p {
 
 <script>
 
+/* FECHA DE INICIO DE LA RELACIÓN */
+
+const relationshipStart = new Date(2026, 11, 9, 22, 40, 0);
+const firstMonth = new Date(2027, 0, 9, 22, 40, 0);
+
 /* NAVEGACIÓN ENTRE PANTALLAS */
 
 function showPlease() {
   document.getElementById('welcome').classList.add('hidden');
   document.getElementById('please').classList.remove('hidden');
+
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function goBack() {
   document.getElementById('please').classList.add('hidden');
   document.getElementById('welcome').classList.remove('hidden');
+
   window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
@@ -1019,57 +1009,55 @@ function toggleLetter() {
     : 'Abrir mi carta';
 }
 
-/* CONTADOR */
+/* CONTADOR DE RELACIÓN */
 
 function updateCounter() {
-
-  const start = new Date(2026, 11, 9);
   const now = new Date();
+  const difference = now - relationshipStart;
 
-  const diff = now - start;
-
-  const days = Math.max(0, Math.floor(diff / 86400000));
-
-  const hours = diff < 0
-    ? 0
-    : Math.floor((diff % 86400000) / 3600000);
-
-  document.getElementById('days').textContent = days;
-  document.getElementById('hours').textContent = hours;
-
-  const anniversary = new Date(2027, 0, 9);
-
+  const daysElement = document.getElementById('days');
+  const hoursElement = document.getElementById('hours');
+  const minutesElement = document.getElementById('minutes');
   const message = document.getElementById('monthMessage');
 
-  if (now < start) {
+  if (difference < 0) {
+    daysElement.textContent = '0';
+    hoursElement.textContent = '0';
+    minutesElement.textContent = '0';
 
     message.textContent =
       'Nuestra historia está a punto de comenzar.';
 
-  } else if (now < anniversary) {
+    return;
+  }
 
+  const totalMinutes = Math.floor(difference / 60000);
+
+  const days = Math.floor(totalMinutes / 1440);
+  const hours = Math.floor((totalMinutes % 1440) / 60);
+  const minutes = totalMinutes % 60;
+
+  daysElement.textContent = days;
+  hoursElement.textContent = hours;
+  minutesElement.textContent = minutes;
+
+  if (now < firstMonth) {
     message.textContent =
       'Cada día nos acerca a nuestro primer mes.';
-
-  } else if (
-    now.getFullYear() === 2027 &&
-    now.getMonth() === 0 &&
-    now.getDate() === 9
-  ) {
-
+  } else if (now >= firstMonth &&
+             now.getFullYear() === 2027 &&
+             now.getMonth() === 0 &&
+             now.getDate() === 9) {
     message.textContent =
       '¡Feliz primer mes, mi amor!';
-
   } else {
-
     message.textContent =
       'Un mes fue solo el comienzo de nuestra historia.';
-
   }
 }
 
 updateCounter();
-setInterval(updateCounter, 60000);
+setInterval(updateCounter, 1000);
 
 /* MENSAJES SECRETOS */
 
@@ -1090,59 +1078,43 @@ const messages = [
 ];
 
 function reveal(index) {
-
   document.getElementById('secretMessage').textContent =
     messages[index];
-
 }
 
 /* REPRODUCTOR MUSICAL */
 
 function loadMusic() {
-
   const url = document.getElementById('musicUrl').value.trim();
-
   const player = document.getElementById('audioPlayer');
 
   if (!url) {
-
     alert('Primero pega el enlace de tu canción.');
-
     return;
-
   }
 
   try {
-
     const parsed = new URL(url);
 
     if (
       parsed.protocol !== 'https:' &&
       parsed.protocol !== 'http:'
     ) {
-
       throw new Error('Invalid URL');
-
     }
 
     player.src = parsed.href;
-
     player.load();
 
     player.play().catch(() => {
-
       alert(
         'La canción se ha cargado. Pulsa reproducir para escucharla.'
       );
-
     });
 
   } catch (error) {
-
     alert('El enlace no parece válido. Comprueba la dirección.');
-
   }
-
 }
 
 </script>
