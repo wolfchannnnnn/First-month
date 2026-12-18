@@ -1170,46 +1170,13 @@ function reveal(index) {
 
 function loadMusic() {
 
-  const url = document.getElementById('musicUrl').value.trim();
-
   const player = document.getElementById('audioPlayer');
 
-  if (!url) {
+  const musicUrl = 'https://www.youtube.com/embed/gWSROeo03LU?autoplay=1&loop=1&playlist=gWSROeo03LU';
 
-    alert('Primero pega el enlace de tu canción.');
+  player.src = musicUrl;
 
-    return;
-
-  }
-
-  try {
-
-    const parsed = new URL(url);
-
-    if (
-      parsed.protocol !== 'https:' &&
-      parsed.protocol !== 'http:'
-    ) {
-
-      throw new Error('Invalid URL');
-
-    }
-
-    player.src = parsed.href;
-
-    player.load();
-
-    player.play().catch(() => {
-
-      alert('La canción se ha cargado. Pulsa reproducir para escucharla.');
-
-    });
-
-  } catch (error) {
-
-    alert('El enlace no parece válido. Comprueba la dirección.');
-
-  }
+  player.load();
 
 }
 
